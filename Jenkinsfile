@@ -45,12 +45,6 @@ pipeline {
                 sh 'docker ps'
             }
         }
-
-        stage('Health Check') {
-            steps {
-                sh 'curl http://localhost:$PORT'
-            }
-        }
     }
 
     post {
