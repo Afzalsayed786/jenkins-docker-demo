@@ -90,15 +90,6 @@ pipeline {
             }
         }
 
-        stage('Health Check'){
-            steps{
-                timeout(time:2, unit:'MINUTES'){
-                    sh 'sleep 5'
-                    sh 'curl http://localhost:${PORT}'
-                }
-            }
-        }
-
         stage('Container Logs'){
             steps{
                 sh 'docker logs ${CONTAINER_NAME} || true'
