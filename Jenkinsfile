@@ -62,7 +62,7 @@ pipeline {
         stage('Build Docker Image'){
             steps{
                 retry(2){
-                    sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
+		    sh "docker build -t ${IMAGE_NAME}:${params.IMAGE_TAG} ."
                 }
             }
         }
@@ -86,7 +86,7 @@ pipeline {
                 expression { return params.DEPLOY }
             }
             steps{
-                sh 'docker run -d --name ${CONTAINER_NAME} -p ${PORT}:80 ${IMAGE_NAME}:${IMAGE_TAG}'
+		sh "docker run -d --name ${CONTAINER_NAME} -p ${PORT}:80 ${IMAGE_NAME}:${params.IMAGE_TAG}"
             }
         }
 
