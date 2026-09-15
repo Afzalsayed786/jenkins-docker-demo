@@ -1,0 +1,32 @@
+name: Docker CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t jenkins-docker-demo:latest .
+
+      - name: Run Docker container
+        run: docker run -d --name jenkins-docker-test -p 8080:80 jenkins-docker-demo:latest
+
+      - name: Test application
+        run: |
+          sleep 5
+          curl -f http://localhost:8080
+
+      - name: Stop Docker container
+        if: always()
+        run: docker rm -f jenkins-docker-test
